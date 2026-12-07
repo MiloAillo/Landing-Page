@@ -1,7 +1,7 @@
 import { Environment } from "@react-three/drei";
 import { Canvas, useThree } from "@react-three/fiber";
 import { Physics } from "@react-three/rapier";
-import { useLayoutEffect, type JSX } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type JSX } from "react";
 import type { PerspectiveCamera } from "three";
 import Model from "./components/Model";
 
@@ -64,14 +64,28 @@ function ResponsiveCamera({ cameraPosition }: { cameraPosition?: [number, number
 }
 
 export default function Idcard({ cameraPosition, className }: IdcardProps): JSX.Element {
+    const sectionRef = useRef<HTMLElement>(null)
+    const [inView, setInView] = useState(true)
+
+    useEffect(() => {
+        const el = sectionRef.current
+        if (!el) return
+        const observer = new IntersectionObserver(
+            ([entry]) => setInView(entry.isIntersecting),
+            { threshold: 0 }
+        )
+        observer.observe(el)
+        return () => observer.disconnect()
+    }, [])
+
     return (
-        <section className={className}>
-            <Canvas shadows dpr={[1, 2]}>
+        <section ref={sectionRef} className={className}>
+            <Canvas shadows dpr={[1, 2]} frameloop={inView ? "always" : "never"}>
                 <ResponsiveCamera cameraPosition={cameraPosition} />
 
                 <Environment preset="city" environmentIntensity={4} />
 
-                <Physics numSolverIterations={5} gravity={[0, -10, 0]}>
+                <Physics paused={!inView} numSolverIterations={5} gravity={[0, -10, 0]}>
                     <Model glbPath="/idcard.glb" />
                 </Physics>
 
