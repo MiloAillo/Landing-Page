@@ -22,8 +22,8 @@ function Item({ image, tittle, desc, tag, github, live, parallax }: ProjectInter
                 backgroundPosition: `center`,
             }}>{image === undefined ? 'No Image Provided' : ""}</div>
             <div className={parallax
-                ? "w-full h-[281px] p-[25px] flex justify-center items-center rounded-b-[10px] border-r border-b border-l border-[#40444C] bg-[#40444C] box-border"
-                : "w-full p-[25px] flex justify-center items-center rounded-[15px] bg-[#40444C] box-border"}>
+                ? "w-full h-[281px] p-[25px] flex justify-center items-center rounded-b-[10px] border-r border-b border-l border-[rgba(34,34,34,0.85)] bg-[rgba(34,34,34,0.85)] box-border"
+                : "w-full p-[25px] flex justify-center items-center rounded-[15px] bg-[rgba(34,34,34,0.85)] box-border"}>
                 <div className={parallax
                     ? "flex flex-col justify-between w-full h-full"
                     : "flex flex-col gap-[30px] w-full h-full"}>

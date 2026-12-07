@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react"
-import { motion, AnimatePresence } from "motion/react"
+import { motion, AnimatePresence, LayoutGroup } from "motion/react"
 import Item from "./tech-item"
 
 interface Page2ContentInterface {
@@ -13,6 +13,7 @@ interface Page2ContentInterface {
 
 const TECH_ITEMS: Record<Page2ContentInterface["selectedTech"], Array<{ lowercaseName: string; name: string; image: string; desc: string }>> = {
     Languages: [
+        { lowercaseName: "clickme", name: "Click Me", image: ".png", desc: "To see my description. Try the other too!" },
         { lowercaseName: "javascript", name: "Javascript", image: "javascript.png", desc: "The language i used since the beginning of my journey" },
         { lowercaseName: "typescript", name: "Typescript", image: "typescript.png", desc: "Supercharged Javascript i use to avoid production bugs nightmare" },
         { lowercaseName: "php", name: "PHP", image: "php.png", desc: "A language i had to learn to use Laravel" },
@@ -52,6 +53,13 @@ function Page2Content({ selectedTech, toLanguages, toFrameworks, toTools, toData
     const hasMounted = useRef(false)
     const contentRef = useRef<HTMLDivElement>(null)
     const [contentHeight, setContentHeight] = useState<number | "auto">("auto")
+    const [expandedTechName, setExpandedTechName] = useState<string | null>(null)
+
+    const items = TECH_ITEMS[selectedTech]
+    const selectTab = (fn: () => void) => () => {
+        setExpandedTechName(null)
+        fn()
+    }
 
     useEffect(() => {
         const el = contentRef.current
@@ -95,10 +103,10 @@ function Page2Content({ selectedTech, toLanguages, toFrameworks, toTools, toData
             </div>
             <div ref={scrollRef} className="w-full overflow-x-auto [scrollbar-width:none] [mask-image:linear-gradient(to_right,transparent,black_20px,black_calc(100%-20px),transparent)]">
                 <div className="mx-auto flex w-max flex-row gap-[15px] px-[20px]">
-                    <button ref={(el) => { buttonRefs.current["Languages"] = el }} className={`${buttonBase} ${buttonPadding} ${selectedTech === "Languages" ? buttonSelected : buttonIdle}`} onClick={toLanguages}>Languages</button>
-                    <button ref={(el) => { buttonRefs.current["Frameworks"] = el }} className={`${buttonBase} ${buttonPadding} ${selectedTech === "Frameworks" ? buttonSelected : buttonIdle}`} onClick={toFrameworks}>Frameworks & Libraries</button>
-                    <button ref={(el) => { buttonRefs.current["Tools"] = el }} className={`${buttonBase} ${buttonPadding} ${selectedTech === "Tools" ? buttonSelected : buttonIdle}`} onClick={toTools}>Tools</button>
-                    <button ref={(el) => { buttonRefs.current["Databases"] = el }} className={`${buttonBase} ${buttonPadding} ${selectedTech === "Databases" ? buttonSelected : buttonIdle}`} onClick={toDatabases}>Databases</button>
+                    <button ref={(el) => { buttonRefs.current["Languages"] = el }} className={`${buttonBase} ${buttonPadding} ${selectedTech === "Languages" ? buttonSelected : buttonIdle}`} onClick={selectTab(toLanguages)}>Languages</button>
+                    <button ref={(el) => { buttonRefs.current["Frameworks"] = el }} className={`${buttonBase} ${buttonPadding} ${selectedTech === "Frameworks" ? buttonSelected : buttonIdle}`} onClick={selectTab(toFrameworks)}>Frameworks & Libraries</button>
+                    <button ref={(el) => { buttonRefs.current["Tools"] = el }} className={`${buttonBase} ${buttonPadding} ${selectedTech === "Tools" ? buttonSelected : buttonIdle}`} onClick={selectTab(toTools)}>Tools</button>
+                    <button ref={(el) => { buttonRefs.current["Databases"] = el }} className={`${buttonBase} ${buttonPadding} ${selectedTech === "Databases" ? buttonSelected : buttonIdle}`} onClick={selectTab(toDatabases)}>Databases</button>
                 </div>
             </div>
             <motion.div
@@ -115,19 +123,31 @@ function Page2Content({ selectedTech, toLanguages, toFrameworks, toTools, toData
                             initial="hidden"
                             animate="show"
                             exit="exit"
-                            className="flex-wrap gap-y-[20px] gap-x-[35px] justify-center w-fit inline-flex"
+                            className="flex flex-wrap gap-y-[20px] gap-x-[35px] justify-center w-full"
                         >
-                            {TECH_ITEMS[selectedTech].map((item) => (
-                                <motion.div key={item.lowercaseName} variants={itemVariants}>
-                                    <Item
-                                        lowercaseName={item.lowercaseName}
-                                        name={item.name}
-                                        image={item.image}
-                                        desc={item.desc}
-                                        parallax={parallax}
-                                    />
-                                </motion.div>
-                            ))}
+                            <LayoutGroup>
+                                {items.map((item) => {
+                                    const isExpanded = !parallax && expandedTechName === item.lowercaseName
+                                    return (
+                                        <motion.div
+                                            key={item.lowercaseName}
+                                            variants={itemVariants}
+                                            layout
+                                            transition={{ layout: { duration: 0.3, ease: [0.22, 1, 0.36, 1] } }}
+                                            className={`${isExpanded ? "w-full max-w-[420px]" : undefined} ${item.lowercaseName === "clickme" ? "md:hidden " : ""}`}
+                                        >
+                                            <Item
+                                                name={item.name}
+                                                image={item.image}
+                                                desc={item.desc}
+                                                parallax={parallax}
+                                                isExpanded={isExpanded}
+                                                onToggle={() => setExpandedTechName((prev) => prev === item.lowercaseName ? null : item.lowercaseName)}
+                                            />
+                                        </motion.div>
+                                    )
+                                })}
+                            </LayoutGroup>
                         </motion.div>
                     </AnimatePresence>
                 </div>
