@@ -10,7 +10,7 @@ interface Page2ContentInterface {
 }
 
 function Page2Content({ selectedTech, toLanguages, toFrameworks, toTools, toDatabases, parallax }: Page2ContentInterface) {
-    const buttonBase = "w-auto h-[37px] rounded-[15px] font-alata font-normal leading-[37px] flex items-center box-content"
+    const buttonBase = "w-auto h-[37px] rounded-[15px] font-alata font-normal leading-[37px] text-lg flex items-center box-content"
     const buttonSelected = "bg-[#2C2C2C] text-[#F7F7F7] border-2 border-[#F7F7F7]"
     const buttonIdle = "bg-[#F7F7F7] text-[#2C2C2C] border-0"
     const buttonPadding = parallax ? "px-[30px] py-[3px]" : "px-[15px] py-[2px]"
@@ -20,10 +20,8 @@ function Page2Content({ selectedTech, toLanguages, toFrameworks, toTools, toData
             ? "pb-[50px] flex flex-col items-center gap-[50px] z-[100]"
             : "-mt-[10px] flex flex-col items-center gap-[25px]"}>
             <div className="flex flex-col items-center font-bahnschrift">
-                <p className="text-[clamp(18px,3vw,24px)] font-light text-[rgba(238,238,238,0.71)]">This is my</p>
-                <p className={parallax
-                    ? "text-[clamp(32px,6vw,64px)] font-normal text-[#F7F7F7]"
-                    : "text-[clamp(32px,6vw,64px)] font-medium text-[#F7F7F7]"}>Tech Stacks</p>
+                <p className="text-[clamp(20px,3vw,24px)] font-light text-[rgba(238,238,238,0.71)]">This is my</p>
+                <p className='text-[clamp(40px,6vw,64px)] font-medium text-[#F7F7F7]'>Tech Stacks</p>
             </div>
             <div className={parallax
                 ? "flex flex-wrap flex-row justify-center gap-[20px]"

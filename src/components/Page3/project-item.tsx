@@ -28,7 +28,7 @@ function Item({ image, tittle, desc, tag, github, live, parallax }: ProjectInter
                     ? "flex flex-col justify-between w-full h-full"
                     : "flex flex-col gap-[30px] w-full h-full"}>
                     <div className="flex flex-col w-full h-auto font-bahnschrift">
-                        <div className="text-[clamp(24px,3vw,32px)] font-normal text-[#F7F7F7]">{tittle}</div>
+                        <div className="text-[clamp(24px,3vw,32px)] font-bold text-[#F7F7F7] ">{tittle}</div>
                         <div className="text-[clamp(18px,3vw,20px)] font-light text-[rgba(247,247,247,0.74)]">{desc}</div>
                     </div>
                     <div className="flex flex-col w-full h-auto gap-[10px]">

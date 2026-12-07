@@ -1,11 +1,15 @@
-import { useScroll, useTransform, MotionValue } from 'motion/react'
+import { motion, useScroll, useTransform, MotionValue } from 'motion/react'
 import Page1Content from '../../components/Page1/page1-content'
 import Page1Waves from '../../components/Page1/page1-waves'
 import { useRef } from 'react'
+import Idcard from '@/Idcard/Idcard'
 
   interface mainInterface{
     parallax: boolean
   }
+
+const DESKTOP_CAMERA_POSITION: [number, number, number] = [3, -7, 8]
+const MOBILE_CAMERA_POSITION: [number, number, number] = [0, -8.7, 12.01]
 
 function Page1({ parallax }: mainInterface) {
   const ref = useRef(null)
@@ -17,18 +21,24 @@ function Page1({ parallax }: mainInterface) {
     offset: ["start start", "end end"]
   })
   const card: MotionValue<string> = useTransform(scrollYProgress2, [0, 1], ["0vh", parallax ? "50vh" : "0vh"]) // Temp (50vh original)
-  const layer1: MotionValue<string> = useTransform(scrollYProgress, [1, 0], ["0px", "0px"])
-  const layer2: MotionValue<string> = useTransform(scrollYProgress, [0, 1], [parallax ? "0vh" : "0vh", parallax ? "4vh" : "0vh"])
-  const layer3: MotionValue<string> = useTransform(scrollYProgress, [0, 1], [parallax ? "0vh" : "0vh", parallax ? "7vh" : "-0vh"])
+  const layer1: MotionValue<string> = useTransform(scrollYProgress, [0, 1], ["0vh", "0vh"])
+  const layer2: MotionValue<string> = useTransform(scrollYProgress, [0, 1], ["0vh", parallax ? "13vh" : "0vh"])
+  const layer3: MotionValue<string> = useTransform(scrollYProgress, [0, 1], ["0vh", parallax ? "15vh" : "0vh"])
 
   return (
     <div className={parallax
-      ? 'h-screen max-h-[750px] min-h-[750px] w-screen flex justify-center items-center bg-[#F7F7F7] gap-[10px] flex-wrap'
-      : 'w-screen bg-[#F7F7F7] flex flex-col items-center mt-[30px]'}>
-        <div className='md:mb-6'>
-          <Page1Content ref={ref} card={card}/>
+      ? 'relative h-screen max-h-[750px] min-h-[750px] w-screen flex justify-center items-center gap-[10px] flex-wrap'
+      : 'relative w-screen flex flex-col items-center'}>
+        <motion.div className='absolute inset-0' style={{ y: card }}>
+          <Idcard
+            cameraPosition={parallax ? DESKTOP_CAMERA_POSITION : MOBILE_CAMERA_POSITION}
+            className='h-full w-full'
+          />
+        </motion.div>
+        <div className='h-190 min-[800px]:h-auto flex items-end min-[800px]:mb-6'>
+          <Page1Content card={card} />
         </div>
-        <div className={parallax
+        <div ref={ref} className={parallax
           ? "absolute z-0 h-screen w-screen max-h-[750px] min-h-[750px] pointer-events-none"
           : "relative h-[150px] w-screen"}>
           <Page1Waves layer1={layer1} layer2={layer2} layer3={layer3} />

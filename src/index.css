@@ -2,11 +2,59 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/*
+ * Barlow is the web fallback for Bahnschrift, which only ships with Windows.
+ * Barlow's strokes run lighter than Bahnschrift at the same nominal weight, so
+ * each fallback face serves one cut heavier than requested. This only affects
+ * devices without Bahnschrift; Windows still uses the native font.
+ */
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('/fonts/barlow-latin-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/barlow-latin-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/barlow-latin-500.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/barlow-latin-600.woff2') format('woff2');
+}
+
+/* The design uses weight 350, which Barlow does not have. Serve the 500 cut
+ * so it does not round down to a lighter face. */
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-weight: 350;
+  font-display: swap;
+  src: url('/fonts/barlow-latin-500.woff2') format('woff2');
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --font-alata: 'Alata', sans-serif;
-  --font-bahnschrift: bahnschrift, sans-serif;
+  --font-bahnschrift:  'bahnschrift', 'Barlow', sans-serif;
   --font-assistant: 'Assistant', sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
