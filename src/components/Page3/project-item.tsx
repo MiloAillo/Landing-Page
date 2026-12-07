@@ -17,7 +17,7 @@ function Item({ image, tittle, desc, tag, github, live, parallax }: ProjectInter
             <div className={parallax
                 ? "w-full h-[225px] bg-[#F7F7F7] flex justify-center items-center rounded-t-[10px] border-r border-t border-l border-[#2C2C2C] box-border"
                 : "hidden"} style={{
-                background: `${image !== undefined ? `url(/${image})` : "white"}`,
+                background: `${image !== undefined ? `url(/projects/${image})` : "white"}`,
                 backgroundSize: `cover`,
                 backgroundPosition: `center`,
             }}>{image === undefined ? 'No Image Provided' : ""}</div>

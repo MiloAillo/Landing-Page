@@ -18,7 +18,7 @@ function Item({ image, name, desc, parallax, isExpanded = false, onToggle }: Ite
                 <div className="w-[clamp(70px,3vw,100px)] h-[clamp(70px,3vw,100px)] p-[15px] shrink-0 flex justify-center items-center bg-[#F7F7F7] rounded-[5px] box-content">
                     <div
                         style={{
-                            background: `url(/${image})`,
+                            background: `url(/items/${image})`,
                             width: "100%",
                             height: "100%",
                             backgroundPosition: "center",
@@ -55,7 +55,7 @@ function Item({ image, name, desc, parallax, isExpanded = false, onToggle }: Ite
             >
                 <div
                     style={{
-                        background: `url(/${image})`,
+                        background: `url(/items/${image})`,
                         width: "100%",
                         height: "100%",
                         backgroundPosition: "center",
