@@ -71,7 +71,7 @@ export default function Idcard({ cameraPosition, className }: IdcardProps): JSX.
 
                 <Environment preset="city" environmentIntensity={4} />
 
-                <Physics numSolverIterations={10} gravity={[0, -10, 0]}>
+                <Physics numSolverIterations={5} gravity={[0, -10, 0]}>
                     <Model glbPath="/idcard.glb" />
                 </Physics>
 

@@ -1,8 +1,8 @@
 import {Tube, useGLTF } from "@react-three/drei";
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import { interactionGroups, RapierRigidBody, RigidBody } from "@react-three/rapier";
 import { useEffect, useRef, useState, type JSX } from "react";
-import { CatmullRomCurve3, Mesh, MeshPhysicalMaterial, Vector3 } from "three";
+import { CatmullRomCurve3, Mesh, MeshPhysicalMaterial, Quaternion, Vector3 } from "three";
 import ConnectJoint from "../helper/ConnectJoint";
 import ConnectJointComponent from "./ConnectJointComponent";
 
@@ -36,6 +36,11 @@ export default function Model({ glbPath }: modelProps): JSX.Element {
 
     const [ mouseDebug, _setMouseDebug ] = useState<boolean>(false)
     const [ isDragging, setIsDragging ] = useState<boolean>(false)
+    const [ dragAnchor, setDragAnchor ] = useState<[number, number, number]>([0, 0, 0])
+    const isDraggingRef = useRef(false)
+    const dragPlaneZ = useRef<number | null>(null)
+    const activePointerId = useRef<number | null>(null)
+    const { gl } = useThree()
 
     // for rope hanging
     const [ curve, setCurve ] = useState<any>()
@@ -53,16 +58,46 @@ export default function Model({ glbPath }: modelProps): JSX.Element {
     const mouseDebugRef = useRef<RapierRigidBody>(null)
 
     useEffect(() => {
-        const stopDragging = () => setIsDragging(false)
+        const canvas = gl.domElement
 
+        const stopDragging = () => {
+            isDraggingRef.current = false
+            setIsDragging(false)
+            canvas.style.touchAction = ""
+            if (activePointerId.current !== null) {
+                try {
+                    if (canvas.hasPointerCapture(activePointerId.current)) {
+                        canvas.releasePointerCapture(activePointerId.current)
+                    }
+                } catch {}
+                activePointerId.current = null
+            }
+        }
+
+        // Only block native scroll / pull-to-refresh while actively dragging the card
+        const blockTouch = (e: TouchEvent) => {
+            if (isDraggingRef.current) {
+                e.preventDefault()
+            }
+        }
+
+        canvas.addEventListener("touchstart", blockTouch, { passive: false })
+        canvas.addEventListener("touchmove", blockTouch, { passive: false })
         window.addEventListener("pointerup", stopDragging)
         window.addEventListener("pointercancel", stopDragging)
+        window.addEventListener("touchend", stopDragging)
+        window.addEventListener("touchcancel", stopDragging)
 
         return () => {
+            canvas.style.touchAction = ""
+            canvas.removeEventListener("touchstart", blockTouch)
+            canvas.removeEventListener("touchmove", blockTouch)
             window.removeEventListener("pointerup", stopDragging)
             window.removeEventListener("pointercancel", stopDragging)
+            window.removeEventListener("touchend", stopDragging)
+            window.removeEventListener("touchcancel", stopDragging)
         }
-    }, [])
+    }, [gl])
 
     // map each point for curve
     useFrame(() => {
@@ -103,26 +138,18 @@ export default function Model({ glbPath }: modelProps): JSX.Element {
             }
         }
 
-        let mousePos2D = new Vector3(state.pointer.x, state.pointer.y, 0.9)
-        // even though its 2d, the third pos is for unproject so that it put the z at half the viewing frustum
+        if (!mouseDebugRef.current || !isDraggingRef.current) return
 
-        // transform 2d to 3d space
+        // Project pointer onto the drag plane (z = card's z at grab time)
+        const targetZ = dragPlaneZ.current ?? (cardRef.current ? cardRef.current.translation().z : 0)
+        
+        const mousePos2D = new Vector3(state.pointer.x, state.pointer.y, 0.9)
         mousePos2D.unproject(state.camera)
-
-        // Subtracting the camera position gives you the raw line direction
         const direction = mousePos2D.sub(state.camera.position).normalize()
-
-        const targetZ = cardRef.current ? cardRef.current.translation().z : 0
-
-        // The Multiplier formula:
         const multiplier = (targetZ - state.camera.position.z) / direction.z
-
         const realMouse3D = state.camera.position.clone().add(direction.multiplyScalar(multiplier))
 
-        // 3d mouse element movement
-        if (mouseDebugRef.current) {
-            mouseDebugRef.current.setNextKinematicTranslation(realMouse3D)
-        }
+        mouseDebugRef.current.setNextKinematicTranslation(realMouse3D)
     })
 
     return (
@@ -178,7 +205,44 @@ export default function Model({ glbPath }: modelProps): JSX.Element {
                     <boxGeometry args={[1, 1.5, 0.1]} />
                 </mesh> */}
                 <group
-                    onPointerDown={(e) => { e.stopPropagation(); setIsDragging(true) }}
+                    onPointerDown={(e) => {
+                        e.stopPropagation()
+                        isDraggingRef.current = true
+                        setIsDragging(true)
+                        activePointerId.current = e.pointerId
+                        const canvas = gl.domElement
+                        canvas.style.touchAction = "none"
+                        try {
+                            if (!canvas.hasPointerCapture(e.pointerId)) {
+                                canvas.setPointerCapture(e.pointerId)
+                            }
+                        } catch {}
+
+                        // Compute grab point in card's local space
+                        if (cardRef.current && e.point) {
+                            const cardPos = cardRef.current.translation()
+                            const cardRot = cardRef.current.rotation()
+                            
+                            // Hit point in world space
+                            const hitWorld = e.point.clone()
+                            
+                            // Transform to card's local space
+                            const q = new Quaternion(cardRot.x, cardRot.y, cardRot.z, cardRot.w)
+                            const invQ = q.clone().invert()
+                            const localHit = hitWorld.clone().sub(new Vector3(cardPos.x, cardPos.y, cardPos.z))
+                            localHit.applyQuaternion(invQ)
+                            
+                            setDragAnchor([localHit.x, localHit.y, localHit.z])
+                            dragPlaneZ.current = hitWorld.z
+                            if (mouseDebugRef.current) {
+                                mouseDebugRef.current.setTranslation(hitWorld, true)
+                                mouseDebugRef.current.setNextKinematicTranslation(hitWorld)
+                            }
+                        } else {
+                            setDragAnchor([0, 0, 0])
+                            dragPlaneZ.current = cardRef.current ? cardRef.current.translation().z : 0
+                        }
+                    }}
                 >
                     <primitive object={nodes.id_paper} />
                     <primitive object={nodes.wrap} />
@@ -211,7 +275,7 @@ export default function Model({ glbPath }: modelProps): JSX.Element {
             <ConnectJointComponent
                     bodyRef1={cardRef} 
                     bodyRef2={mouseDebugRef} 
-                    anchor1={[0,0,0]} 
+                    anchor1={dragAnchor} 
                     anchor2={[0,0,0]}
                 />
             }

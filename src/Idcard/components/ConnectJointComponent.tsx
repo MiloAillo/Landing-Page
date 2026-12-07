@@ -6,7 +6,7 @@ export default function ConnectJointComponent({bodyRef1, bodyRef2, anchor1, anch
     useSpringJoint(bodyRef1, bodyRef2, [
         anchor1,
         anchor2,
-        0.02,   // restLength: keeps card close to cursor
+        0,      // restLength: keeps grab point glued to cursor
         200,    // stiffness: strong enough to follow cursor
         20,     // damping: dissipates velocity on release
     ])
