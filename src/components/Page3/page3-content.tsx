@@ -12,7 +12,7 @@ function Page3Content({ card, parallax }: Page3ContentProps) {
         <motion.div className="flex flex-col gap-5 md:gap-[50px]" style={{ y: card }}>
             <div className="flex flex-col items-center font-bahnschrift">
                 <p className="text-[clamp(20px,3vw,24px)] font-light text-[rgba(0,0,0,0.71)] -mb-2">This is my</p>
-                <p className='text-[clamp(40px,6vw,64px)] font-semibold text-[#2C2C2C]'>Projects</p>
+                <p className='text-[clamp(40px,6vw,64px)] font-semibold text-[#2C2C2C]'>Featured Projects</p>
             </div>
             <div className={parallax
                 ? "flex flex-wrap gap-[50px] justify-center"

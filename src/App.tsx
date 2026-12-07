@@ -42,7 +42,7 @@ function App() {
         <Page3 parallax={parallax}/>
         <Page4 parallax={parallax}/>
         {/* <Ender /> */}
-        <div className='relative flex justify-center w-full h-[100px] bg-[#2C2C2C] z-[1] text-center leading-[165px] overflow-y-hidden -mt-[100px] text-[rgba(255,255,255,0.781)]'>
+        <div className='relative flex justify-center w-full h-[100px] bg-[#2C2C2C] z-[1] text-center leading-[165px] overflow-y-hidden -mt-15 md:-mt-[100px] text-[rgba(255,255,255,0.781)] font-light text-xs md:text-base'>
             <p>&copy; 2025-2026 Faris Kahlil Haidar. All Rights Reserved.</p>
             <div className='h-px w-[10px]'> </div>
         </div>
