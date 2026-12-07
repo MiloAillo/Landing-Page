@@ -42,8 +42,12 @@ export default function Model({ glbPath }: modelProps): JSX.Element {
 
     const count = 5
     const length = 1
+    const CARD_DROP_HEIGHT = 7.5  // card starts above viewport and drops in on load
+    const DROP_DURATION = 2
 
     const fixedRef = useRef<RapierRigidBody>(null)
+    const dropProgress = useRef(0)
+    const dropDone = useRef(false)
     const refs = Array.from({ length: count }, () => useRef<RapierRigidBody>(null))
     const cardRef = useRef<RapierRigidBody>(null)
     const mouseDebugRef = useRef<RapierRigidBody>(null)
@@ -87,8 +91,18 @@ export default function Model({ glbPath }: modelProps): JSX.Element {
         setCurve(new CatmullRomCurve3(points, false, "centripetal"))
     })
 
-    // cursor simulation
-    useFrame((state) => {
+    // intro drop + cursor simulation
+    useFrame((state, delta) => {
+        if (!dropDone.current && fixedRef.current) {
+            dropProgress.current = Math.min(1, dropProgress.current + Math.min(delta, 0.05) / DROP_DURATION)
+            const eased = 1 - Math.pow(1 - dropProgress.current, 3)
+            const y = CARD_DROP_HEIGHT * (1 - eased)
+            fixedRef.current.setNextKinematicTranslation({ x: 0, y, z: 0 })
+            if (dropProgress.current >= 1) {
+                dropDone.current = true
+            }
+        }
+
         let mousePos2D = new Vector3(state.pointer.x, state.pointer.y, 0.9)
         // even though its 2d, the third pos is for unproject so that it put the z at half the viewing frustum
 
@@ -113,7 +127,7 @@ export default function Model({ glbPath }: modelProps): JSX.Element {
 
     return (
         <>
-            <RigidBody type="fixed" ref={fixedRef} colliders={false}>
+            <RigidBody type="kinematicPosition" ref={fixedRef} position={[0, CARD_DROP_HEIGHT, 0]} colliders={false}>
                 <mesh>
                     <sphereGeometry args={[0.028]} />
                     <meshStandardMaterial color={"black"} />
@@ -128,7 +142,7 @@ export default function Model({ glbPath }: modelProps): JSX.Element {
 
                 if (i == refs.length - 1) ConnectJoint(refs[refs.length - 1], cardRef, [0, -(length / 2), 0], [0, 0, 0])
 
-                const yPosition = -(length / 2) - (length * i)
+                const yPosition = CARD_DROP_HEIGHT - (length / 2) - (length * i)
 
                 return (
                 <RigidBody 
@@ -138,8 +152,9 @@ export default function Model({ glbPath }: modelProps): JSX.Element {
                     position={[0, yPosition, 0]}
                     collisionGroups={interactionGroups([0], [1])}
                     includeInvisible
-                    linearDamping={20}
-                    // angularDamping={5000}
+                    density={5}
+                    linearDamping={0.5}
+                    angularDamping={2}
                 >
                     <mesh visible={false}>
                         <boxGeometry args={[0.1, length, 0.1]} />
@@ -148,8 +163,15 @@ export default function Model({ glbPath }: modelProps): JSX.Element {
                 )
             })}
 
-            {/* card hanging */}
-            <RigidBody ref={cardRef} position={[0, -(refs.length * length), 0]} collisionGroups={interactionGroups([0], [1])}>
+            {/* card hanging - starts above and drops in */}
+            <RigidBody 
+                ref={cardRef} 
+                position={[0, -(refs.length * length) + CARD_DROP_HEIGHT, 0]} 
+                rotation={[0, 0, 0.14]}
+                collisionGroups={interactionGroups([0], [1])}
+                linearDamping={0.5}
+                angularDamping={3}
+            >
                 {/* <mesh
                     onPointerDown={(e) => { e.stopPropagation(); setIsDragging(true) }}
                 >
