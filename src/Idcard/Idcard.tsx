@@ -69,7 +69,7 @@ export default function Idcard({ cameraPosition, className }: IdcardProps): JSX.
             <Canvas shadows dpr={[1, 2]}>
                 <ResponsiveCamera cameraPosition={cameraPosition} />
 
-                <Environment preset="sunset" />
+                <Environment preset="city" environmentIntensity={4} />
 
                 <Physics numSolverIterations={20} gravity={[0, -10, 0]}>
                     <Model glbPath="/idcard.glb" />
