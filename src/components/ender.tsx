@@ -1,8 +1,6 @@
-import "./ender.css"
-
 function Ender() {
     return (
-        <div className="enderDiv"></div>
+        <div className="w-full h-[100px] -mt-[200px]"></div>
     )
 }
 

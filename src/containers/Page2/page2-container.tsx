@@ -1,4 +1,3 @@
-import "./page2-container.css"
 import Page2Content from "../../components/Page2/page2-content"
 import { useState } from "react"
 
@@ -23,8 +22,10 @@ function Page2({ parallax }: mainInterface) {
   }
 
   return (
-    <div className="page2">
-      <div className={parallax ? "content" : "content-mobile"}></div>
+    <div className="relative w-screen bg-[#2C2C2C] z-[11]">
+      <div className={parallax
+        ? "pb-[50px] flex flex-col items-center gap-[50px] z-[100]"
+        : "-mt-[10px] flex flex-col items-center gap-[25px]"}></div>
       <Page2Content
         selectedTech={selectedTech} 
         toLanguages={LanguagesTech} 

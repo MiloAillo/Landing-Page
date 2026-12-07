@@ -1,10 +1,8 @@
-import "./page4-content.css"
-
 function Page4Content() {
     return (
-        <div className="page4-quote">
-            <p className="page4-dialogue">“A butterly that soon soar the sky”</p>
-            <p className="page4-author">- Mischiko</p>
+        <div className="flex flex-col items-center justify-center font-alata gap-[5px]">
+            <p className="text-[clamp(24px,3vw,36px)] text-center font-normal text-[#F7F7F7] px-[25px]">“A butterly that soon soar the sky”</p>
+            <p className="text-[clamp(18px,3vw,24px)] font-normal text-[rgba(247,247,247,0.70)] self-end pr-[25px]">- Mischiko</p>
         </div>
     )
 }

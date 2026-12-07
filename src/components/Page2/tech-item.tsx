@@ -1,5 +1,3 @@
-import "./tech-item.css"
-
 interface ItemInterface {
     lowercaseName: string
     image: string
@@ -8,11 +6,13 @@ interface ItemInterface {
     parallax: boolean
 }
 
-function Item({lowercaseName, image, name, desc, parallax}: ItemInterface) {
+function Item({ image, name, desc, parallax}: ItemInterface) {
     return (
-        <div className={`${parallax ? "item-container" : "item-container-mobile"} ${lowercaseName} `}>
-            <div className="image-container">
-                <div className="image" 
+        <div className={parallax
+            ? "flex flex-row items-center gap-[20px]"
+            : "flex flex-col items-center gap-[5px]"}>
+            <div className="w-[clamp(70px,3vw,100px)] h-[clamp(70px,3vw,100px)] p-[15px] flex justify-center items-center bg-[#F7F7F7] rounded-[5px] box-content">
+                <div className=""
                 style={{
                 background: `url(/${image})`,
                 width: "100%",
@@ -23,9 +23,11 @@ function Item({lowercaseName, image, name, desc, parallax}: ItemInterface) {
                 }}
             ></div>
             </div>
-            <div className="text">
-                <p className="text-name">{name}</p>
-                <p className={parallax ? "text-desc" : "text-desc-mobile"}>{desc}</p>
+            <div className="flex flex-col font-bahnschrift gap-[5px]">
+                <p className="text-[clamp(20px,3vw,32px)] font-normal text-[#F7F7F7]">{name}</p>
+                <p className={parallax
+                    ? "text-[clamp(16px,3vw,20px)] [font-weight:350] text-[#F7F7F7] w-[300px]"
+                    : "hidden"}>{desc}</p>
             </div>
         </div>
     )

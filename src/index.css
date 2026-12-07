@@ -1,15 +1,13 @@
-/* import tailwind only for functionality without preflight (destroy the old css) */
-@import "tailwindcss/theme";
-@import "tailwindcss/utilities";
-/* temp: refactor to tailwind needed! */
-
-/* @import 'tailwindcss'; */
-
+@import url('https://fonts.cdnfonts.com/css/alata');
+@import "tailwindcss";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --font-alata: 'Alata', sans-serif;
+  --font-bahnschrift: bahnschrift, sans-serif;
+  --font-assistant: 'Assistant', sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
 
@@ -225,6 +223,12 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground overflow-x-hidden;
+  }
+  a {
+    text-decoration: none;
+  }
+  ::-webkit-scrollbar {
+    display: none;
   }
 }

@@ -4,7 +4,6 @@ import Page1Waves from "../../components/Page1/page1-waves"
 import type { MotionValue } from "motion"
 import { useScroll, useTransform } from "motion/react"
 import { useRef } from "react"
-import "./page4.container.css"
 
 interface page4interface {
     parallax: boolean
@@ -28,11 +27,13 @@ function Page4({ parallax }: page4interface) {
     const page: MotionValue<string> = useTransform(scrollYProgress2, [1, 0], ["0vh", parallax ? "-20vh" : "0vh"])
 
     return (
-        <motion.div className="page4" ref={ref2} style={{y: page}}>
-            <div className="page4-wave" ref={ref}>
+        <motion.div className="relative z-[2]" ref={ref2} style={{y: page}}>
+            <div className="relative h-[151px] z-[1]" ref={ref}>
                 <Page1Waves layer1={layer1} layer2={layer2} layer3={layer3} />
             </div>
-            <div className={parallax ? "page4-content" : "page4-content-mobile"}>
+            <div className={parallax
+                ? "bg-[#2C2C2C] w-full flex justify-center items-center relative z-[30] -mt-[15px] pb-[15px] pt-[5px]"
+                : "bg-[#2C2C2C] w-full flex justify-center items-center relative z-[30] -mt-[30px] pb-[15px] pt-[5px]"}>
                 <Page4Content />
             </div>
         </motion.div>

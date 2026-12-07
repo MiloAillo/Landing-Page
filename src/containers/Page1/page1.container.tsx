@@ -1,7 +1,6 @@
 import { useScroll, useTransform, MotionValue } from 'motion/react'
 import Page1Content from '../../components/Page1/page1-content'
 import Page1Waves from '../../components/Page1/page1-waves'
-import "./page1.container.css"
 import { useRef } from 'react'
 
   interface mainInterface{
@@ -23,15 +22,19 @@ function Page1({ parallax }: mainInterface) {
   const layer3: MotionValue<string> = useTransform(scrollYProgress, [0, 1], [parallax ? "0vh" : "0vh", parallax ? "7vh" : "-0vh"])
 
   return (
-    <div className={parallax ? 'page1' : 'page1-mobile'}>
-        <div>
+    <div className={parallax
+      ? 'h-screen max-h-[750px] min-h-[750px] w-screen flex justify-center items-center bg-[#F7F7F7] gap-[10px] flex-wrap'
+      : 'w-screen bg-[#F7F7F7] flex flex-col items-center mt-[30px]'}>
+        <div className='md:mb-6'>
           <Page1Content ref={ref} card={card}/>
         </div>
-        <div className={parallax ? "page1-wave-desktop" : "page1-wave-mobile"}>
+        <div className={parallax
+          ? "absolute z-0 h-screen w-screen max-h-[750px] min-h-[750px] pointer-events-none"
+          : "relative h-[150px] w-screen"}>
           <Page1Waves layer1={layer1} layer2={layer2} layer3={layer3} />
         </div>
     </div>
   )
 }
 
-export default Page1 
+export default Page1

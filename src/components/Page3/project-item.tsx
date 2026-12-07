@@ -1,5 +1,3 @@
-import "./project-item.css"
-
 interface ProjectInterface {
     image?: string
     tittle: string
@@ -13,27 +11,35 @@ interface ProjectInterface {
 function Item({ image, tittle, desc, tag, github, live, parallax }: ProjectInterface) {
 
     return (
-        <div className={parallax ? "project-item" : "project-item-mobile"}>
-            <div className={parallax ? "project-image" : "disable"} style={{
+        <div className={parallax
+            ? "w-[400px] flex flex-col items-center justify-center"
+            : "flex flex-col items-center justify-center mx-[20px] w-full"}>
+            <div className={parallax
+                ? "w-full h-[225px] bg-[#F7F7F7] flex justify-center items-center rounded-t-[10px] border-r border-t border-l border-[#2C2C2C] box-border"
+                : "hidden"} style={{
                 background: `${image !== undefined ? `url(/${image})` : "white"}`,
                 backgroundSize: `cover`,
                 backgroundPosition: `center`,
             }}>{image === undefined ? 'No Image Provided' : ""}</div>
-            <div className={parallax ? "content-background" : "content-background-mobile"}>
-                <div className={parallax ? "project-content" : "project-content-mobile"}>
-                    <div className="project-texts">
-                        <div className="project-tittle">{tittle}</div>
-                        <div className="project-desc">{desc}</div>
+            <div className={parallax
+                ? "w-full h-[281px] p-[25px] flex justify-center items-center rounded-b-[10px] border-r border-b border-l border-[#40444C] bg-[#40444C] box-border"
+                : "w-full p-[25px] flex justify-center items-center rounded-[15px] bg-[#40444C] box-border"}>
+                <div className={parallax
+                    ? "flex flex-col justify-between w-full h-full"
+                    : "flex flex-col gap-[30px] w-full h-full"}>
+                    <div className="flex flex-col w-full h-auto font-bahnschrift">
+                        <div className="text-[clamp(24px,3vw,32px)] font-normal text-[#F7F7F7]">{tittle}</div>
+                        <div className="text-[clamp(18px,3vw,20px)] font-light text-[rgba(247,247,247,0.74)]">{desc}</div>
                     </div>
-                    <div className="project-details">
-                        <div className="project-tag">
+                    <div className="flex flex-col w-full h-auto gap-[10px]">
+                        <div className="flex flex-row items-center justify-start w-full h-auto gap-[8px]">
                             {tag?.map((e) => {
-                                return <div className="tag">{e}</div>
+                                return <div className="text-[13px] text-[#2C2C2C] font-assistant bg-[#F7F7F7] inline-flex justify-center items-center px-[10px] py-[5px] rounded-[15px]">{e}</div>
                             })}
                         </div>
-                        <div className="project-redirect">
-                            <p><a href={github} className={`${github !== undefined ? "enabled" : "disabled"}`}>{`< View on Github`}</a></p>
-                            <p><a href={live} className={`${live !== undefined ? "enabled" : "disabled"}`}>{`Live View >`}</a></p>
+                        <div className="flex flex-row justify-between w-full h-auto">
+                            <p><a href={github} className={`font-bahnschrift ${github !== undefined ? "text-[#F7F7F7]" : "text-[#686d76]"}`}>{`< View on Github`}</a></p>
+                            <p><a href={live} className={`font-bahnschrift ${live !== undefined ? "text-[#F7F7F7]" : "text-[#686d76]"}`}>{`Live View >`}</a></p>
                         </div>
                     </div>
                 </div>
