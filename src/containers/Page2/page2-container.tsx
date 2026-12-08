@@ -1,4 +1,4 @@
-import Page2Content from "../../components/Page2/page2-content"
+import Page2Content, { type TechCategory } from "../../components/Page2/page2-content"
 import { useState } from "react"
 
 interface mainInterface {
@@ -6,19 +6,22 @@ interface mainInterface {
 }
 
 function Page2({ parallax }: mainInterface) {
-  const [ selectedTech, setSelectedTech] = useState<"Languages" | "Frameworks" | "Tools" | "Databases">("Languages")
+  const [ selectedTech, setSelectedTech] = useState<TechCategory>("Web Development")
 
-  function LanguagesTech(): void {
-    setSelectedTech("Languages")
+  function WebDevelopmentTech(): void {
+    setSelectedTech("Web Development")
   }
-  function FrameworksTech(): void {
-    setSelectedTech("Frameworks")
+  function GameDevelopmentTech(): void {
+    setSelectedTech("Game Development")
   }
-  function Toolstech(): void {
-    setSelectedTech("Tools")
+  function CreativeDesignTech(): void {
+    setSelectedTech("Creative Design")
   }
-  function DatabasesTech(): void {
-    setSelectedTech("Databases")
+  function InfrastructureTech(): void {
+    setSelectedTech("Infrastructure")
+  }
+  function EnvironmentTech(): void {
+    setSelectedTech("Environment")
   }
 
   return (
@@ -28,10 +31,11 @@ function Page2({ parallax }: mainInterface) {
         : "-mt-[10px] flex flex-col items-center gap-[25px]"}></div>
       <Page2Content
         selectedTech={selectedTech} 
-        toLanguages={LanguagesTech} 
-        toFrameworks={FrameworksTech} 
-        toTools={Toolstech} 
-        toDatabases={DatabasesTech} 
+        toWebDevelopment={WebDevelopmentTech} 
+        toGameDevelopment={GameDevelopmentTech} 
+        toCreativeDesign={CreativeDesignTech} 
+        toInfrastructure={InfrastructureTech} 
+        toEnvironment={EnvironmentTech} 
         parallax={parallax}
       />
     </div>

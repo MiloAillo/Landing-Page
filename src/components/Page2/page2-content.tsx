@@ -2,37 +2,79 @@ import { useEffect, useRef, useState } from "react"
 import { motion, AnimatePresence, LayoutGroup } from "motion/react"
 import Item from "./tech-item"
 
+export type TechCategory = "Web Development" | "Game Development" | "Creative Design" | "Infrastructure" | "Environment"
+
 interface Page2ContentInterface {
-    selectedTech: "Languages" | "Frameworks" | "Tools" | "Databases"
-    toLanguages:  () => void
-    toFrameworks: () => void
-    toTools: () => void
-    toDatabases: () => void
+    selectedTech: TechCategory
+    toWebDevelopment: () => void
+    toGameDevelopment: () => void
+    toCreativeDesign: () => void
+    toInfrastructure: () => void
+    toEnvironment: () => void
     parallax: boolean
 }
 
-const TECH_ITEMS: Record<Page2ContentInterface["selectedTech"], Array<{ lowercaseName: string; name: string; image?: string; desc: string }>> = {
-    Languages: [
-        { lowercaseName: "clickme", name: "Click Me", desc: "To see my description. Try the other too!" },
-        { lowercaseName: "javascript", name: "Javascript", image: "javascript.webp", desc: "The language i used since the beginning of my journey" },
-        { lowercaseName: "typescript", name: "Typescript", image: "typescript.webp", desc: "Supercharged Javascript i use to avoid production bugs nightmare" },
-        { lowercaseName: "php", name: "PHP", image: "php.webp", desc: "A language i had to learn to use Laravel" },
+const TECH_ITEMS: Record<TechCategory, Array<{ lowercaseName: string; name: string; image?: string; desc: string }>> = {
+    // Languages: [
+    //     { lowercaseName: "clickme", name: "Click Me", desc: "To see my description. Try the other too!" },
+    //     { lowercaseName: "javascript", name: "Javascript", image: "javascript.webp", desc: "The language i used since the beginning of my journey" },
+    //     { lowercaseName: "typescript", name: "Typescript", image: "typescript.webp", desc: "Supercharged Javascript i use to avoid production bugs nightmare" },
+    //     { lowercaseName: "php", name: "PHP", image: "php.webp", desc: "A language i had to learn to use Laravel" },
+    // ],
+    // Frameworks: [
+    //     { lowercaseName: "react", name: "React", image: "react.webp", desc: "My number one frontend library" },
+    //     { lowercaseName: "nestjs", name: "NestJS", image: "nestjs.webp", desc: "A robust and scalable backend framework i have used" },
+    //     { lowercaseName: "expressjs", name: "ExpressJS", image: "express.webp", desc: "A lightweight and fast backend framework i sometimes use" },
+    //     { lowercaseName: "laravel", name: "Laravel", image: "laravel.webp", desc: "Goated all in one backend" },
+    //     { lowercaseName: "tailwind", name: "Tailwind", image: "tailwind.webp", desc: "No separate CSS files anymore yay" },
+    // ],
+    // Tools: [
+    //     { lowercaseName: "vercel", name: "Vercel", image: "vercel.webp", desc: "My way to go for deploying serverless projects" },
+    //     { lowercaseName: "figma", name: "Figma", image: "figma.webp", desc: "A place for me to brainstorm a sleek UI design" },
+    //     { lowercaseName: "postman", name: "Postman", image: "postman.webp", desc: "tool to help me test APIs" },
+    // ],
+    // Databases: [
+    //     { lowercaseName: "mysql", name: "MySQL", image: "mysql.webp", desc: "Relational database management system i always use" },
+    // ],  
+
+    "Web Development": [
+        { lowercaseName: "clickme", name: "Click Me", desc: "To see my description. Try the others too!" },
+        { lowercaseName: "typescript", name: "Typescript", image: "typescript.svg", desc: "My main language for fast prototyping and real production web apps" },
+        { lowercaseName: "python", name: "Python", image: "python.svg", desc: "A language i use for AI/ML-related research and web products" },
+        { lowercaseName: "react", name: "React", image: "react.svg", desc: "My go-to library for building UIs with Typescript" },
+        { lowercaseName: "expressjs", name: "ExpressJS", image: "express.svg", desc: "A lightweight framework i use for fast prototyping backend servers" },
+        { lowercaseName: "nestjs", name: "NestJS", image: "nestjs.svg", desc: "A backend framework i use for production-grade products" },
+        { lowercaseName: "prisma", name: "Prisma", image: "prisma.svg", desc: "A modern ORM i always use for faster development" },
+        { lowercaseName: "mysql", name: "MySQL", image: "mysql.svg", desc: "A relational database management system i use" },
+        { lowercaseName: "chromadb", name: "ChromaDB", image: "chromadb.svg", desc: "A vector database i use to store vector embeddings for AI-powered products" },
     ],
-    Frameworks: [
-        { lowercaseName: "react", name: "React", image: "react.webp", desc: "My number one frontend library" },
-        { lowercaseName: "nestjs", name: "NestJS", image: "nestjs.webp", desc: "A robust and scalable backend framework i have used" },
-        { lowercaseName: "expressjs", name: "ExpressJS", image: "express.webp", desc: "A lightweight and fast backend framework i sometimes use" },
-        { lowercaseName: "laravel", name: "Laravel", image: "laravel.webp", desc: "Goated all in one backend" },
-        { lowercaseName: "tailwind", name: "Tailwind", image: "tailwind.webp", desc: "No separate CSS files anymore yay" },
+    "Game Development": [
+        { lowercaseName: "robloxstudio", name: "Roblox Studio", image: "robloxstudio.svg", desc: "The app that i often use to create game prototypes for fun" },
+        { lowercaseName: "luau", name: "Luau", image: "luau.svg", desc: "A language i use to create games inside Roblox Studio" },
+        { lowercaseName: "unity", name: "Unity", image: "unity.svg", desc: "The app that i have used to create games" },
+        { lowercaseName: "csharp", name: "C#", image: "csharp.svg", desc: "A language that i have used to create games inside Unity" },
     ],
-    Tools: [
-        { lowercaseName: "vercel", name: "Vercel", image: "vercel.webp", desc: "My way to go for deploying serverless projects" },
-        { lowercaseName: "figma", name: "Figma", image: "figma.webp", desc: "A place for me to brainstorm a sleek UI design" },
-        { lowercaseName: "postman", name: "Postman", image: "postman.webp", desc: "tool to help me test APIs" },
+    "Creative Design": [
+        { lowercaseName: "figma", name: "Figma", image: "figma.svg", desc: "The tool i use to design web interfaces and other creative work" },
+        { lowercaseName: "miro", name: "Miro", image: "miro.svg", desc: "My go-to web tool to collaborate on system design" },
+        { lowercaseName: "canva", name: "Canva", image: "canva.svg", desc: "An all-rounder tool i use for general creative work" },
+        { lowercaseName: "ibispaint", name: "Ibis Paint", image: "ibispaint.png", desc: "The tool i use for editing and manipulating images precisely" },
+        { lowercaseName: "lightroom", name: "LightRoom", image: "lightroom.svg", desc: "A special app i use to edit and fix image lighting and color" },
     ],
-    Databases: [
-        { lowercaseName: "mysql", name: "MySQL", image: "mysql.webp", desc: "Relational database management system i always use" },
+    "Infrastructure": [
+        { lowercaseName: "thinkcentre", name: "Lenovo ThinkCentre", image: "thinkcentre.svg", desc: "My primary device that sits online 24/7 for AI agents, web servers, and cloud storage." },
+        { lowercaseName: "pi", name: "Raspberry Pi", image: "pi.svg", desc: "My secondary device, used mainly for prototyping apps with hardware module support" },
+        { lowercaseName: "zerotier", name: "ZeroTier", image: "zerotier.svg", desc: "A service that gives me a virtual network so i can access my devices anywhere" },
+        { lowercaseName: "cloudflare", name: "Cloudflare", image: "cloudflare.svg", desc: "A service i use to serve self-hosted apps to the open internet securely" },
+        { lowercaseName: "domainesia", name: "DomaiNesia", image: "domainesia.png", desc: "The service i bought my domain from" },
     ],
+    "Environment": [
+        { lowercaseName: "windows", name: "Windows", image: "windows.svg", desc: "My day-to-day OS on desktop" },
+        { lowercaseName: "debian", name: "Debian", image: "debian.svg", desc: "My primary OS on all of my servers" },
+        { lowercaseName: "vscode", name: "VS Code", image: "vscode.svg", desc: "My go-to code editor everywhere" },
+        { lowercaseName: "opencode", name: "OpenCode", image: "opencode.svg", desc: "My primary coding agent for supervised vibe coding" },
+        { lowercaseName: "hermes", name: "Hermes Agent", image: "hermes.svg", desc: "My secondary coding agent with a Discord gateway for task handoff" },
+    ]
 }
 
 const containerVariants = {
@@ -47,7 +89,7 @@ const itemVariants = {
     exit: { opacity: 0, y: 10, transition: { duration: 0.15 } },
 }
 
-function Page2Content({ selectedTech, toLanguages, toFrameworks, toTools, toDatabases, parallax }: Page2ContentInterface) {
+function Page2Content({ selectedTech, toWebDevelopment, toGameDevelopment, toCreativeDesign, toInfrastructure, toEnvironment, parallax }: Page2ContentInterface) {
     const scrollRef = useRef<HTMLDivElement>(null)
     const buttonRefs = useRef<Record<string, HTMLButtonElement | null>>({})
     const hasMounted = useRef(false)
@@ -99,14 +141,15 @@ function Page2Content({ selectedTech, toLanguages, toFrameworks, toTools, toData
             : "-mt-[10px] flex flex-col items-center gap-[25px]"}>
             <div className="flex flex-col items-center font-bahnschrift">
                 <p className="text-[clamp(20px,3vw,24px)] font-light text-[rgba(238,238,238,0.71)]">This is my</p>
-                <p className='text-[clamp(40px,6vw,64px)] font-medium text-[#F7F7F7]'>Tech Stacks</p>
+                <p className='text-[clamp(40px,6vw,64px)] font-medium text-[#F7F7F7]'>Arsenal</p>
             </div>
             <div ref={scrollRef} className="w-full overflow-x-auto [scrollbar-width:none] [mask-image:linear-gradient(to_right,transparent,black_20px,black_calc(100%-20px),transparent)]">
                 <div className="mx-auto flex w-max flex-row gap-[15px] px-[20px]">
-                    <button ref={(el) => { buttonRefs.current["Languages"] = el }} className={`${buttonBase} ${buttonPadding} ${selectedTech === "Languages" ? buttonSelected : buttonIdle}`} onClick={selectTab(toLanguages)}>Languages</button>
-                    <button ref={(el) => { buttonRefs.current["Frameworks"] = el }} className={`${buttonBase} ${buttonPadding} ${selectedTech === "Frameworks" ? buttonSelected : buttonIdle}`} onClick={selectTab(toFrameworks)}>Frameworks & Libraries</button>
-                    <button ref={(el) => { buttonRefs.current["Tools"] = el }} className={`${buttonBase} ${buttonPadding} ${selectedTech === "Tools" ? buttonSelected : buttonIdle}`} onClick={selectTab(toTools)}>Tools</button>
-                    <button ref={(el) => { buttonRefs.current["Databases"] = el }} className={`${buttonBase} ${buttonPadding} ${selectedTech === "Databases" ? buttonSelected : buttonIdle}`} onClick={selectTab(toDatabases)}>Databases</button>
+                    <button ref={(el) => { buttonRefs.current["Web Development"] = el }} className={`${buttonBase} ${buttonPadding} ${selectedTech === "Web Development" ? buttonSelected : buttonIdle}`} onClick={selectTab(toWebDevelopment)}>Web Development</button>
+                    <button ref={(el) => { buttonRefs.current["Game Development"] = el }} className={`${buttonBase} ${buttonPadding} ${selectedTech === "Game Development" ? buttonSelected : buttonIdle}`} onClick={selectTab(toGameDevelopment)}>Game Development</button>
+                    <button ref={(el) => { buttonRefs.current["Creative Design"] = el }} className={`${buttonBase} ${buttonPadding} ${selectedTech === "Creative Design" ? buttonSelected : buttonIdle}`} onClick={selectTab(toCreativeDesign)}>Creative Design</button>
+                    <button ref={(el) => { buttonRefs.current["Infrastructure"] = el }} className={`${buttonBase} ${buttonPadding} ${selectedTech === "Infrastructure" ? buttonSelected : buttonIdle}`} onClick={selectTab(toInfrastructure)}>Infrastructure</button>
+                    <button ref={(el) => { buttonRefs.current["Environment"] = el }} className={`${buttonBase} ${buttonPadding} ${selectedTech === "Environment" ? buttonSelected : buttonIdle}`} onClick={selectTab(toEnvironment)}>Environment</button>
                 </div>
             </div>
             <motion.div
