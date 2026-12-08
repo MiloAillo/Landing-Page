@@ -59,7 +59,7 @@ const TECH_ITEMS: Record<TechCategory, Array<{ lowercaseName: string; name: stri
         { lowercaseName: "miro", name: "Miro", image: "miro.svg", desc: "My go-to web tool to collaborate on system design" },
         { lowercaseName: "canva", name: "Canva", image: "canva.svg", desc: "An all-rounder tool i use for general creative work" },
         { lowercaseName: "ibispaint", name: "Ibis Paint", image: "ibispaint.png", desc: "The tool i use for editing and manipulating images precisely" },
-        { lowercaseName: "lightroom", name: "LightRoom", image: "lightroom.svg", desc: "A special app i use to edit and fix image lighting and color" },
+        { lowercaseName: "lightroom", name: "Lightroom", image: "lightroom.svg", desc: "A special app i use to edit and fix image lighting and color" },
     ],
     "Infrastructure": [
         { lowercaseName: "thinkcentre", name: "Lenovo ThinkCentre", image: "thinkcentre.svg", desc: "My primary device that sits online 24/7 for AI agents, web servers, and cloud storage." },

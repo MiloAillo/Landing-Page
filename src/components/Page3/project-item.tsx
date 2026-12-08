@@ -3,12 +3,12 @@ interface ProjectInterface {
     tittle: string
     desc: string
     tag?: string[]
-    github?: string
+    source?: string
     live?: string
     parallax: boolean
 }
 
-function Item({ image, tittle, desc, tag, github, live, parallax }: ProjectInterface) {
+function Item({ image, tittle, desc, tag, source, live, parallax }: ProjectInterface) {
 
     return (
         <div className={parallax
@@ -49,14 +49,14 @@ function Item({ image, tittle, desc, tag, github, live, parallax }: ProjectInter
                         </div>
                         <div className="flex flex-row justify-between w-full h-auto">
                             <p>
-                                {github !== undefined
-                                    ? <a href={github} className="font-bahnschrift text-[#F7F7F7]">{`< View on Github`}</a>
-                                    : <span className="font-bahnschrift text-[#A8AEB8]">{`< View on Github`}</span>}
+                                {source !== undefined
+                                    ? <a href={source} className="font-bahnschrift text-[#F7F7F7]">{`< View Source`}</a>
+                                    : <span className="font-bahnschrift text-[#A8AEB8]">{`< View Source`}</span>}
                             </p>
                             <p>
                                 {live !== undefined
-                                    ? <a href={live} className="font-bahnschrift text-[#F7F7F7]">{`Live View >`}</a>
-                                    : <span className="font-bahnschrift text-[#A8AEB8]">{`Live View >`}</span>}
+                                    ? <a href={live} className="font-bahnschrift text-[#F7F7F7]">View {`${tittle === "AutoForward" ? "Demo" : "Live"} >`}</a>
+                                    : <span className="font-bahnschrift text-[#A8AEB8]">View {`${tittle === "AutoForward" ? "Demo" : "Live"} >`}</span>}
                             </p>
                         </div>
                     </div>
