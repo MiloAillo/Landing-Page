@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Will add the sitemap once the production domain is known, e.g.
+# Sitemap: https://your-domain.com/sitemap.xml

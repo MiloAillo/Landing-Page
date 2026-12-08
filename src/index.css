@@ -288,3 +288,10 @@
     display: none;
   }
 }
+
+/* White 2px dots on #F7F7F7, 10px grid (matches the old dotted.png tile) */
+.dot-grid {
+  background-color: #f7f7f7;
+  background-image: radial-gradient(#ffffff 1px, transparent 1.6px);
+  background-size: 10px 10px;
+}

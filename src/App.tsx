@@ -39,7 +39,7 @@ function App() {
   
   return (
     <div>
-      <motion.div className='fixed top-0 left-0 bg-[url(/dotted.png)] w-full h-[200vh]' style={{y: backgroundY}}></motion.div>
+      <motion.div className='fixed top-0 left-0 dot-grid w-full h-[200vh]' style={{y: backgroundY}}></motion.div>
       <div
         className='fixed inset-0 z-[100] pointer-events-none opacity-[0.5] mix-blend-soft-light'
         style={{

@@ -44,12 +44,20 @@ function Item({ image, tittle, desc, tag, github, live, parallax }: ProjectInter
                     <div className="flex flex-col w-full h-auto gap-[10px]">
                         <div className="flex flex-row items-center justify-start w-full h-auto gap-[8px]">
                             {tag?.map((e) => {
-                                return <div className="text-[13px] text-[#2C2C2C] font-assistant bg-[#F7F7F7] inline-flex justify-center items-center px-[10px] py-[5px] rounded-[15px]">{e}</div>
+                                return <div key={e} className="text-[13px] text-[#2C2C2C] font-assistant bg-[#F7F7F7] inline-flex justify-center items-center px-[10px] py-[5px] rounded-[15px]">{e}</div>
                             })}
                         </div>
                         <div className="flex flex-row justify-between w-full h-auto">
-                            <p><a href={github} className={`font-bahnschrift ${github !== undefined ? "text-[#F7F7F7]" : "text-[#686d76]"}`}>{`< View on Github`}</a></p>
-                            <p><a href={live} className={`font-bahnschrift ${live !== undefined ? "text-[#F7F7F7]" : "text-[#686d76]"}`}>{`Live View >`}</a></p>
+                            <p>
+                                {github !== undefined
+                                    ? <a href={github} className="font-bahnschrift text-[#F7F7F7]">{`< View on Github`}</a>
+                                    : <span className="font-bahnschrift text-[#A8AEB8]">{`< View on Github`}</span>}
+                            </p>
+                            <p>
+                                {live !== undefined
+                                    ? <a href={live} className="font-bahnschrift text-[#F7F7F7]">{`Live View >`}</a>
+                                    : <span className="font-bahnschrift text-[#A8AEB8]">{`Live View >`}</span>}
+                            </p>
                         </div>
                     </div>
                 </div>
