@@ -1,9 +1,19 @@
 import { motion, useScroll, useTransform, MotionValue } from 'motion/react'
 import Page1Content from '../../components/Page1/page1-content'
 import Page1Waves from '../../components/Page1/page1-waves'
-import { lazy, Suspense, useRef } from 'react'
+import { Component, lazy, Suspense, useRef, type ReactNode } from 'react'
 
 const Idcard = lazy(() => import('@/Idcard/Idcard'))
+
+class IdcardErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
+  state = { hasError: false }
+  static getDerivedStateFromError() {
+    return { hasError: true }
+  }
+  render() {
+    return this.state.hasError ? null : this.props.children
+  }
+}
 
   interface mainInterface{
     parallax: boolean
@@ -31,12 +41,14 @@ function Page1({ parallax }: mainInterface) {
       ? 'relative h-screen max-h-[750px] min-h-[750px] w-screen flex justify-center items-center gap-[10px] flex-wrap'
       : 'relative w-screen flex flex-col items-center'}>
         <motion.div className='absolute inset-0' style={{ y: card }}>
-          <Suspense fallback={null}>
-            <Idcard
-              cameraPosition={parallax ? DESKTOP_CAMERA_POSITION : MOBILE_CAMERA_POSITION}
-              className='h-full w-full'
-            />
-          </Suspense>
+          <IdcardErrorBoundary>
+            <Suspense fallback={null}>
+              <Idcard
+                cameraPosition={parallax ? DESKTOP_CAMERA_POSITION : MOBILE_CAMERA_POSITION}
+                className='h-full w-full'
+              />
+            </Suspense>
+          </IdcardErrorBoundary>
         </motion.div>
         <div className='h-190 min-[800px]:h-auto flex items-end min-[800px]:mb-6'>
           <Page1Content card={card} />

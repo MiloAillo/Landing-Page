@@ -1,4 +1,4 @@
-import { Environment } from "@react-three/drei";
+import { Environment, Lightformer } from "@react-three/drei";
 import { Canvas, useThree } from "@react-three/fiber";
 import { Physics } from "@react-three/rapier";
 import { useEffect, useLayoutEffect, useRef, useState, type JSX } from "react";
@@ -80,10 +80,16 @@ export default function Idcard({ cameraPosition, className }: IdcardProps): JSX.
 
     return (
         <section ref={sectionRef} className={className}>
-            <Canvas shadows dpr={[1, 2]} frameloop={inView ? "always" : "never"}>
+            <Canvas dpr={[1, 1.5]} frameloop={inView ? "always" : "never"}>
                 <ResponsiveCamera cameraPosition={cameraPosition} />
 
-                <Environment preset="city" environmentIntensity={4} />
+                <ambientLight intensity={1.2} />
+                <Environment resolution={64} frames={1} environmentIntensity={1}>
+                    <Lightformer intensity={1} position={[0, 4, 4]} scale={[10, 4, 1]} />
+                    <Lightformer intensity={1.5} position={[-5, 0, 2]} rotation={[0, Math.PI / 2, 0]} scale={[8, 4, 1]} />
+                    <Lightformer intensity={2} position={[5, 0, 2]} rotation={[0, -Math.PI / 2, 0]} scale={[8, 4, 1]} />
+                    <Lightformer intensity={0.5} position={[0, -5, 2]} rotation={[-Math.PI / 2, 0, 0]} scale={[8, 8, 1]} />
+                </Environment>
 
                 <Physics paused={!inView} numSolverIterations={5} gravity={[0, -10, 0]}>
                     <Model glbPath="/idcard.glb" />

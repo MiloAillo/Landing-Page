@@ -1,8 +1,8 @@
-import {Tube, useGLTF } from "@react-three/drei";
+import { useGLTF } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import { interactionGroups, RapierRigidBody, RigidBody } from "@react-three/rapier";
 import { useEffect, useRef, useState, type JSX } from "react";
-import { CatmullRomCurve3, Mesh, MeshPhysicalMaterial, Quaternion, Vector3 } from "three";
+import { CatmullRomCurve3, Mesh, MeshPhysicalMaterial, Quaternion, TubeGeometry, Vector3 } from "three";
 import ConnectJoint from "../helper/ConnectJoint";
 import ConnectJointComponent from "./ConnectJointComponent";
 
@@ -10,19 +10,25 @@ interface modelProps {
     glbPath: string
 }
 
+const plasticMaterial = new MeshPhysicalMaterial({
+    roughness: 0.05,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.0,
+    transparent: true,
+    opacity: 0.25,
+    depthWrite: false,
+});
+
+const _mousePos2D = new Vector3()
+const _direction = new Vector3()
+const _realMouse3D = new Vector3()
+const _cardPos = new Vector3()
+const _localHit = new Vector3()
+const _quat = new Quaternion()
+const _invQuat = new Quaternion()
+
 export default function Model({ glbPath }: modelProps): JSX.Element {
     const { nodes } = useGLTF(glbPath)
-
-    const plasticMaterial = new MeshPhysicalMaterial({
-        transmission: 1.0,
-        roughness: 0.02,
-        ior: 1.46,
-        thickness: 0.05,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.0,
-        transparent: true,
-        opacity: 0.35,
-    });
 
     useEffect(() => {
         if (nodes.wrap) {
@@ -34,7 +40,6 @@ export default function Model({ glbPath }: modelProps): JSX.Element {
         }
     }, [nodes]);
 
-    const [ mouseDebug, _setMouseDebug ] = useState<boolean>(false)
     const [ isDragging, setIsDragging ] = useState<boolean>(false)
     const [ dragAnchor, setDragAnchor ] = useState<[number, number, number]>([0, 0, 0])
     const isDraggingRef = useRef(false)
@@ -42,10 +47,6 @@ export default function Model({ glbPath }: modelProps): JSX.Element {
     const activePointerId = useRef<number | null>(null)
     const { gl } = useThree()
 
-    // for rope hanging
-    const [ curve, setCurve ] = useState<any>()
-
-    const count = 5
     const length = 1
     const CARD_DROP_HEIGHT = 7.5  // card starts above viewport and drops in on load
     const DROP_DURATION = 2
@@ -53,9 +54,27 @@ export default function Model({ glbPath }: modelProps): JSX.Element {
     const fixedRef = useRef<RapierRigidBody>(null)
     const dropProgress = useRef(0)
     const dropDone = useRef(false)
-    const refs = Array.from({ length: count }, () => useRef<RapierRigidBody>(null))
+    const r0 = useRef<RapierRigidBody>(null)
+    const r1 = useRef<RapierRigidBody>(null)
+    const r2 = useRef<RapierRigidBody>(null)
+    const r3 = useRef<RapierRigidBody>(null)
+    const r4 = useRef<RapierRigidBody>(null)
+    const refs = [r0, r1, r2, r3, r4]
     const cardRef = useRef<RapierRigidBody>(null)
     const mouseDebugRef = useRef<RapierRigidBody>(null)
+
+    const tubeMeshRef = useRef<Mesh>(null)
+    const ropePointsRef = useRef<Vector3[]>(Array.from({ length: 7 }, () => new Vector3()))
+    const ropeCurveRef = useRef<CatmullRomCurve3 | null>(null)
+    const prevCoordsRef = useRef<Float32Array>(new Float32Array(21))
+    const hasRopeGeoRef = useRef(false)
+
+    useEffect(() => {
+        const tubeMesh = tubeMeshRef.current
+        return () => {
+            tubeMesh?.geometry?.dispose()
+        }
+    }, [])
 
     useEffect(() => {
         const canvas = gl.domElement
@@ -69,7 +88,9 @@ export default function Model({ glbPath }: modelProps): JSX.Element {
                     if (canvas.hasPointerCapture(activePointerId.current)) {
                         canvas.releasePointerCapture(activePointerId.current)
                     }
-                } catch {}
+                } catch {
+                    // Pointer capture may already be released on cancel/unmount
+                }
                 activePointerId.current = null
             }
         }
@@ -99,31 +120,50 @@ export default function Model({ glbPath }: modelProps): JSX.Element {
         }
     }, [gl])
 
-    // map each point for curve
+    // Update rope mesh geometry directly without React re-renders; guard until all bodies mount
     useFrame(() => {
-        const points: Vector3[] = []
+        const tube = tubeMeshRef.current
+        if (!tube) return
 
-        // get fixed ball coor
-        if (fixedRef.current) {
-            const pos = fixedRef.current.translation()
-            points.push(new Vector3(pos.x, pos.y, pos.z))
-        }
+        const bodies = [
+            fixedRef.current,
+            r0.current, r1.current, r2.current, r3.current, r4.current,
+            cardRef.current,
+        ]
+        if (bodies.some((b) => !b)) return
 
-        // get each chain body coor
-        refs.forEach((ref) => {
-            if (ref.current) {
-                const pos = ref.current.translation()
-                points.push(new Vector3(pos.x, pos.y, pos.z))
+        const pts = ropePointsRef.current
+        const prev = prevCoordsRef.current
+        let moved = !hasRopeGeoRef.current
+
+        for (let i = 0; i < bodies.length; i++) {
+            const pos = bodies[i]!.translation()
+            pts[i].set(pos.x, pos.y, pos.z)
+            const idx = i * 3
+            if (
+                Math.abs(pos.x - prev[idx]) > 1e-4 ||
+                Math.abs(pos.y - prev[idx + 1]) > 1e-4 ||
+                Math.abs(pos.z - prev[idx + 2]) > 1e-4
+            ) {
+                prev[idx] = pos.x
+                prev[idx + 1] = pos.y
+                prev[idx + 2] = pos.z
+                moved = true
             }
-        });
-
-        // get id card coor
-        if (cardRef.current) {
-            const pos = cardRef.current.translation()
-            points.push(new Vector3(pos.x, pos.y, pos.z))
         }
 
-        setCurve(new CatmullRomCurve3(points, false, "centripetal"))
+        if (moved) {
+            if (!ropeCurveRef.current) {
+                ropeCurveRef.current = new CatmullRomCurve3(pts, false, "centripetal")
+            }
+            const oldGeo = tube.geometry
+            tube.geometry = new TubeGeometry(ropeCurveRef.current, 48, 0.04, 8, false)
+            oldGeo?.dispose()
+            if (!hasRopeGeoRef.current) {
+                tube.visible = true
+                hasRopeGeoRef.current = true
+            }
+        }
     })
 
     // intro drop + cursor simulation
@@ -142,14 +182,13 @@ export default function Model({ glbPath }: modelProps): JSX.Element {
 
         // Project pointer onto the drag plane (z = card's z at grab time)
         const targetZ = dragPlaneZ.current ?? (cardRef.current ? cardRef.current.translation().z : 0)
-        
-        const mousePos2D = new Vector3(state.pointer.x, state.pointer.y, 0.9)
-        mousePos2D.unproject(state.camera)
-        const direction = mousePos2D.sub(state.camera.position).normalize()
-        const multiplier = (targetZ - state.camera.position.z) / direction.z
-        const realMouse3D = state.camera.position.clone().add(direction.multiplyScalar(multiplier))
 
-        mouseDebugRef.current.setNextKinematicTranslation(realMouse3D)
+        _mousePos2D.set(state.pointer.x, state.pointer.y, 0.9).unproject(state.camera)
+        _direction.copy(_mousePos2D).sub(state.camera.position).normalize()
+        const multiplier = (targetZ - state.camera.position.z) / _direction.z
+        _realMouse3D.copy(state.camera.position).addScaledVector(_direction, multiplier)
+
+        mouseDebugRef.current.setNextKinematicTranslation(_realMouse3D)
     })
 
     return (
@@ -199,11 +238,6 @@ export default function Model({ glbPath }: modelProps): JSX.Element {
                 linearDamping={0.5}
                 angularDamping={3}
             >
-                {/* <mesh
-                    onPointerDown={(e) => { e.stopPropagation(); setIsDragging(true) }}
-                >
-                    <boxGeometry args={[1, 1.5, 0.1]} />
-                </mesh> */}
                 <group
                     onPointerDown={(e) => {
                         e.stopPropagation()
@@ -216,27 +250,25 @@ export default function Model({ glbPath }: modelProps): JSX.Element {
                             if (!canvas.hasPointerCapture(e.pointerId)) {
                                 canvas.setPointerCapture(e.pointerId)
                             }
-                        } catch {}
+                        } catch {
+                            // Ignore synthetic/non-pointer events without capture support
+                        }
 
                         // Compute grab point in card's local space
                         if (cardRef.current && e.point) {
                             const cardPos = cardRef.current.translation()
                             const cardRot = cardRef.current.rotation()
-                            
-                            // Hit point in world space
-                            const hitWorld = e.point.clone()
-                            
-                            // Transform to card's local space
-                            const q = new Quaternion(cardRot.x, cardRot.y, cardRot.z, cardRot.w)
-                            const invQ = q.clone().invert()
-                            const localHit = hitWorld.clone().sub(new Vector3(cardPos.x, cardPos.y, cardPos.z))
-                            localHit.applyQuaternion(invQ)
-                            
-                            setDragAnchor([localHit.x, localHit.y, localHit.z])
-                            dragPlaneZ.current = hitWorld.z
+
+                            _quat.set(cardRot.x, cardRot.y, cardRot.z, cardRot.w)
+                            _invQuat.copy(_quat).invert()
+                            _cardPos.set(cardPos.x, cardPos.y, cardPos.z)
+                            _localHit.copy(e.point).sub(_cardPos).applyQuaternion(_invQuat)
+
+                            setDragAnchor([_localHit.x, _localHit.y, _localHit.z])
+                            dragPlaneZ.current = e.point.z
                             if (mouseDebugRef.current) {
-                                mouseDebugRef.current.setTranslation(hitWorld, true)
-                                mouseDebugRef.current.setNextKinematicTranslation(hitWorld)
+                                mouseDebugRef.current.setTranslation(e.point, true)
+                                mouseDebugRef.current.setNextKinematicTranslation(e.point)
                             }
                         } else {
                             setDragAnchor([0, 0, 0])
@@ -249,29 +281,14 @@ export default function Model({ glbPath }: modelProps): JSX.Element {
                 </group>
             </RigidBody>
 
-            { curve && 
-                <Tube
-                    args={[
-                        curve,
-                        64,
-                        0.04,
-                        8,
-                        false
-                    ]} 
-                >
-                    <meshStandardMaterial color={"black"} />
-                </Tube>
-            }
+            <mesh ref={tubeMeshRef} visible={false}>
+                <meshStandardMaterial color={"black"} />
+            </mesh>
 
             {/* mouse simulation */}
-            <RigidBody type="kinematicPosition" ref={mouseDebugRef} colliders={false}>
-                <mesh visible={mouseDebug ? true : false}>
-                    <sphereGeometry args={
-                        [0.05]} />
-                </mesh>
-            </RigidBody>
+            <RigidBody type="kinematicPosition" ref={mouseDebugRef} colliders={false} />
 
-            { cardRef && mouseDebugRef && isDragging &&
+            { isDragging &&
             <ConnectJointComponent
                     bodyRef1={cardRef} 
                     bodyRef2={mouseDebugRef} 

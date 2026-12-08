@@ -1,9 +1,17 @@
-import { useSpringJoint } from "@react-three/rapier"
+import { useSpringJoint, type RapierRigidBody } from "@react-three/rapier"
+import type { RefObject } from "react"
 
-export default function ConnectJointComponent({bodyRef1, bodyRef2, anchor1, anchor2}: any) {
+interface ConnectJointProps {
+    bodyRef1: RefObject<RapierRigidBody | null>
+    bodyRef2: RefObject<RapierRigidBody | null>
+    anchor1: [number, number, number]
+    anchor2: [number, number, number]
+}
+
+export default function ConnectJointComponent({ bodyRef1, bodyRef2, anchor1, anchor2 }: ConnectJointProps) {
     // Spring joint: restLength, stiffness, damping
     // Softer than rope, prevents infinite impulse on release
-    useSpringJoint(bodyRef1, bodyRef2, [
+    useSpringJoint(bodyRef1 as RefObject<RapierRigidBody>, bodyRef2 as RefObject<RapierRigidBody>, [
         anchor1,
         anchor2,
         0,      // restLength: keeps grab point glued to cursor
