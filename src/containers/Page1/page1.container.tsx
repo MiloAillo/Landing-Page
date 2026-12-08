@@ -1,8 +1,9 @@
 import { motion, useScroll, useTransform, MotionValue } from 'motion/react'
 import Page1Content from '../../components/Page1/page1-content'
 import Page1Waves from '../../components/Page1/page1-waves'
-import { useRef } from 'react'
-import Idcard from '@/Idcard/Idcard'
+import { lazy, Suspense, useRef } from 'react'
+
+const Idcard = lazy(() => import('@/Idcard/Idcard'))
 
   interface mainInterface{
     parallax: boolean
@@ -30,10 +31,12 @@ function Page1({ parallax }: mainInterface) {
       ? 'relative h-screen max-h-[750px] min-h-[750px] w-screen flex justify-center items-center gap-[10px] flex-wrap'
       : 'relative w-screen flex flex-col items-center'}>
         <motion.div className='absolute inset-0' style={{ y: card }}>
-          <Idcard
-            cameraPosition={parallax ? DESKTOP_CAMERA_POSITION : MOBILE_CAMERA_POSITION}
-            className='h-full w-full'
-          />
+          <Suspense fallback={null}>
+            <Idcard
+              cameraPosition={parallax ? DESKTOP_CAMERA_POSITION : MOBILE_CAMERA_POSITION}
+              className='h-full w-full'
+            />
+          </Suspense>
         </motion.div>
         <div className='h-190 min-[800px]:h-auto flex items-end min-[800px]:mb-6'>
           <Page1Content card={card} />
