@@ -7,26 +7,31 @@ import Page3 from './containers/Page3/page3.container'
 import Page4 from './containers/Page4/page4.container'
 
 function App() {
+  const [parallax, setParallax] = useState(() => window.matchMedia("(min-width: 800px)").matches)
+
   // Lenis Smooth Scrolling
   useEffect(() => {
     const lenis = new Lenis()
-    function raf(time: number) {
+    let rafId = 0
+    const raf = (time: number) => {
       lenis.raf(time)
-      requestAnimationFrame(raf)
+      rafId = requestAnimationFrame(raf)
     }
-    requestAnimationFrame(raf)
+    rafId = requestAnimationFrame(raf)
+    return () => {
+      cancelAnimationFrame(rafId)
+      lenis.destroy()
+    }
   }, [])
 
-  //viewport tracker
-  const [width, setWidth] = useState(window.innerWidth)
-  const [parallax, setParallax] = useState<boolean>(false)
+  // Desktop breakpoint used by the page layouts (matches LAYOUT_BREAKPOINT)
   useEffect(() => {
-    const resize = () => setWidth(window.innerWidth)
-    addEventListener("resize", resize);
-    (() => width >= 800 ? setParallax(true) : setParallax(false)) ();
-    console.log(width, parallax)
-    return () => removeEventListener("resize", resize)
-  }, [width])
+    const mq = window.matchMedia("(min-width: 800px)")
+    const update = () => setParallax(mq.matches)
+    update()
+    mq.addEventListener("change", update)
+    return () => mq.removeEventListener("change", update)
+  }, [])
 
   // background parallax
   const { scrollY } = useScroll()
