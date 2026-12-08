@@ -1,0 +1,27 @@
+# Faris Kahlil Haidar — Portfolio
+
+> Portfolio of Faris Kahlil Haidar, a software engineer aiming to be a fullstack developer. Projects built with React, TypeScript, NestJS, and more.
+
+## About
+
+Faris Kahlil Haidar is a software engineer focused on fullstack web development. This site is a single-page portfolio featuring an interactive 3D ID card, a tech stack overview, and featured projects.
+
+## Projects
+
+- [Learn Parallax](https://learn-parallax-two.vercel.app) — Learning to implement the parallax effect with React and React Spring. Source: https://github.com/MiloAillo/Learn-parallax
+- [City Locator](https://city-locator.vercel.app) — Search a location with country, state, latitude, and longitude details (JavaScript, OpenWeatherAPI). Source: https://github.com/MiloAillo/City-Locator
+- [NestJS RestAPI Project](https://github.com/MiloAillo/NestJS-RestAPI-Project) — Personal backend REST API using NestJS and Prisma ORM (TypeScript).
+- [GenEight](https://github.com/MiloAillo/GenEight) — Grade 10 project-based learning fullstack app (JavaScript, ExpressJS).
+
+## Tech stack
+
+- Languages: JavaScript, TypeScript, PHP
+- Frameworks & libraries: React, NestJS, ExpressJS, Laravel, Tailwind CSS
+- Tools: Vercel, Figma, Postman
+- Databases: MySQL
+
+## Contact
+
+- GitHub: https://github.com/MiloAillo
+- LinkedIn: https://www.linkedin.com/in/faris-kahlil-haidar-7bb35031b/
+- Instagram: https://www.instagram.com/miloukato
