@@ -85,8 +85,8 @@ export default function Idcard({ cameraPosition, className }: IdcardProps): JSX.
 
                 <ambientLight intensity={1.2} />
                 <Environment resolution={64} frames={1} environmentIntensity={1}>
-                    <Lightformer intensity={1} position={[0, 4, 4]} scale={[10, 4, 1]} />
-                    <Lightformer intensity={1.5} position={[-5, 0, 2]} rotation={[0, Math.PI / 2, 0]} scale={[8, 4, 1]} />
+                    <Lightformer intensity={0.5} position={[0, 4, 4]} scale={[10, 4, 1]} />
+                    <Lightformer intensity={2} position={[-5, 0, 2]} rotation={[0, Math.PI / 2, 0]} scale={[8, 4, 1]} />
                     <Lightformer intensity={2} position={[5, 0, 2]} rotation={[0, -Math.PI / 2, 0]} scale={[8, 4, 1]} />
                     <Lightformer intensity={0.5} position={[0, -5, 2]} rotation={[-Math.PI / 2, 0, 0]} scale={[8, 8, 1]} />
                 </Environment>
