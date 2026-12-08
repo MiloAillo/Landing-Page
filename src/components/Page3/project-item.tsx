@@ -15,12 +15,22 @@ function Item({ image, tittle, desc, tag, github, live, parallax }: ProjectInter
             ? "w-[400px] flex flex-col items-center justify-center"
             : "flex flex-col items-center justify-center mx-[20px] w-full"}>
             <div className={parallax
-                ? "w-full h-[225px] bg-[#F7F7F7] flex justify-center items-center rounded-t-[10px] border-r border-t border-l border-[#2C2C2C] box-border"
-                : "hidden"} style={{
-                background: `${image !== undefined ? `url(/projects/${image})` : "white"}`,
-                backgroundSize: `cover`,
-                backgroundPosition: `center`,
-            }}>{image === undefined ? 'No Image Provided' : ""}</div>
+                ? "w-full h-[225px] bg-[#F7F7F7] flex justify-center items-center rounded-t-[10px] border-r border-t border-l border-[#2C2C2C] box-border overflow-hidden"
+                : "hidden"}>
+                {image !== undefined
+                    ? parallax && (
+                        <img
+                            src={`/projects/${image}`}
+                            alt={`${tittle} preview`}
+                            width={800}
+                            height={450}
+                            loading="lazy"
+                            decoding="async"
+                            className="h-full w-full object-cover"
+                        />
+                    )
+                    : 'No Image Provided'}
+            </div>
             <div className={parallax
                 ? "w-full h-[281px] p-[25px] flex justify-center items-center rounded-b-[10px] border-r border-b border-l border-[rgba(34,34,34,0.85)] bg-[rgba(34,34,34,0.85)] box-border"
                 : "w-full p-[25px] flex justify-center items-center rounded-[15px] bg-[rgba(34,34,34,0.85)] box-border"}>

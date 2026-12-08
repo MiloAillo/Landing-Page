@@ -11,27 +11,27 @@ interface Page2ContentInterface {
     parallax: boolean
 }
 
-const TECH_ITEMS: Record<Page2ContentInterface["selectedTech"], Array<{ lowercaseName: string; name: string; image: string; desc: string }>> = {
+const TECH_ITEMS: Record<Page2ContentInterface["selectedTech"], Array<{ lowercaseName: string; name: string; image?: string; desc: string }>> = {
     Languages: [
-        { lowercaseName: "clickme", name: "Click Me", image: ".png", desc: "To see my description. Try the other too!" },
-        { lowercaseName: "javascript", name: "Javascript", image: "javascript.png", desc: "The language i used since the beginning of my journey" },
-        { lowercaseName: "typescript", name: "Typescript", image: "typescript.png", desc: "Supercharged Javascript i use to avoid production bugs nightmare" },
-        { lowercaseName: "php", name: "PHP", image: "php.png", desc: "A language i had to learn to use Laravel" },
+        { lowercaseName: "clickme", name: "Click Me", desc: "To see my description. Try the other too!" },
+        { lowercaseName: "javascript", name: "Javascript", image: "javascript.webp", desc: "The language i used since the beginning of my journey" },
+        { lowercaseName: "typescript", name: "Typescript", image: "typescript.webp", desc: "Supercharged Javascript i use to avoid production bugs nightmare" },
+        { lowercaseName: "php", name: "PHP", image: "php.webp", desc: "A language i had to learn to use Laravel" },
     ],
     Frameworks: [
-        { lowercaseName: "react", name: "React", image: "react.png", desc: "My number one frontend library" },
-        { lowercaseName: "nestjs", name: "NestJS", image: "nestjs.png", desc: "A robust and scalable backend framework i have used" },
-        { lowercaseName: "expressjs", name: "ExpressJS", image: "express.png", desc: "A lightweight and fast backend framework i sometimes use" },
-        { lowercaseName: "laravel", name: "Laravel", image: "Laravel.png", desc: "Goated all in one backend" },
-        { lowercaseName: "tailwind", name: "Tailwind", image: "Tailwind.png", desc: "No separate CSS files anymore yay" },
+        { lowercaseName: "react", name: "React", image: "react.webp", desc: "My number one frontend library" },
+        { lowercaseName: "nestjs", name: "NestJS", image: "nestjs.webp", desc: "A robust and scalable backend framework i have used" },
+        { lowercaseName: "expressjs", name: "ExpressJS", image: "express.webp", desc: "A lightweight and fast backend framework i sometimes use" },
+        { lowercaseName: "laravel", name: "Laravel", image: "laravel.webp", desc: "Goated all in one backend" },
+        { lowercaseName: "tailwind", name: "Tailwind", image: "tailwind.webp", desc: "No separate CSS files anymore yay" },
     ],
     Tools: [
-        { lowercaseName: "vercel", name: "Vercel", image: "vercel.png", desc: "My way to go for deploying serverless projects" },
-        { lowercaseName: "figma", name: "Figma", image: "figma.png", desc: "A place for me to brainstorm a sleek UI design" },
-        { lowercaseName: "postman", name: "Postman", image: "postman.png", desc: "tool to help me test APIs" },
+        { lowercaseName: "vercel", name: "Vercel", image: "vercel.webp", desc: "My way to go for deploying serverless projects" },
+        { lowercaseName: "figma", name: "Figma", image: "figma.webp", desc: "A place for me to brainstorm a sleek UI design" },
+        { lowercaseName: "postman", name: "Postman", image: "postman.webp", desc: "tool to help me test APIs" },
     ],
     Databases: [
-        { lowercaseName: "mysql", name: "MySQL", image: "mysql.png", desc: "Relational database management system i always use" },
+        { lowercaseName: "mysql", name: "MySQL", image: "mysql.webp", desc: "Relational database management system i always use" },
     ],
 }
 
