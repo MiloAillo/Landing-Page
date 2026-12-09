@@ -12,6 +12,11 @@ Future Plan include, <br>
 - Refactor to TailwindCSS
 - Backend integration for dynamic data
 
+# Credits
+- "Fishbones Rigged" (https://skfb.ly/6AxNO) by NTSC is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
+- "Sun Flower" (https://skfb.ly/p7YDP) by putriayudianlestarii is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
+- "Toy Bons Buttons" (https://skfb.ly/opR7K) by Jayie is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.

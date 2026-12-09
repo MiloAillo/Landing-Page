@@ -1,4 +1,4 @@
-import { Environment, Lightformer } from "@react-three/drei";
+import { Environment, Lightformer, OrbitControls } from "@react-three/drei";
 import { Canvas, useThree } from "@react-three/fiber";
 import { Physics } from "@react-three/rapier";
 import { useEffect, useLayoutEffect, useRef, useState, type JSX } from "react";
@@ -82,6 +82,8 @@ export default function Idcard({ cameraPosition, className }: IdcardProps): JSX.
         <section ref={sectionRef} className={className}>
             <Canvas dpr={[1, 1.5]} frameloop={inView ? "always" : "never"}>
                 <ResponsiveCamera cameraPosition={cameraPosition} />
+
+                {/* <OrbitControls /> */}
 
                 <ambientLight intensity={1.2} />
                 <Environment resolution={64} frames={1} environmentIntensity={1}>

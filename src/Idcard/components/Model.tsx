@@ -15,8 +15,9 @@ const plasticMaterial = new MeshPhysicalMaterial({
     clearcoat: 1.0,
     clearcoatRoughness: 0.0,
     transparent: true,
-    opacity: 0.25,
+    opacity: 0.27,
     depthWrite: false,
+    
 });
 
 const _mousePos2D = new Vector3()
@@ -278,6 +279,15 @@ export default function Model({ glbPath }: modelProps): JSX.Element {
                 >
                     <primitive object={nodes.id_paper} />
                     <primitive object={nodes.wrap} />
+                    <group position={[0, 0, 0.05]}>
+                        <primitive object={nodes.fishbone} />
+                    </group>
+                    <group position={[0, 0, 0]}>
+                        <primitive object={nodes.sunflower} />
+                    </group>
+                    <group position={[0, 0, 0]}>
+                        <primitive object={nodes.bunny} />
+                    </group>
                 </group>
             </RigidBody>
 
