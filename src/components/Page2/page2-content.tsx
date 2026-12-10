@@ -72,8 +72,8 @@ const TECH_ITEMS: Record<TechCategory, Array<{ lowercaseName: string; name: stri
         { lowercaseName: "windows", name: "Windows", image: "windows.svg", desc: "My day-to-day OS on desktop" },
         { lowercaseName: "debian", name: "Debian", image: "debian.svg", desc: "My primary OS on all of my servers" },
         { lowercaseName: "vscode", name: "VS Code", image: "vscode.svg", desc: "My go-to code editor everywhere" },
-        { lowercaseName: "opencode", name: "OpenCode", image: "opencode.svg", desc: "My primary coding agent for supervised vibe coding" },
-        { lowercaseName: "hermes", name: "Hermes Agent", image: "hermes.svg", desc: "My secondary coding agent with a Discord gateway for task handoff" },
+        { lowercaseName: "opencode", name: "OpenCode", image: "opencode.svg", desc: "My primary agent harness for supervised vibe coding" },
+        { lowercaseName: "hermes", name: "Hermes Agent", image: "hermes.svg", desc: "My secondary agent harness with a messaging gateway" },
     ]
 }
 
